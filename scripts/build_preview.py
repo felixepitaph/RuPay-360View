@@ -397,7 +397,7 @@ def main():
         "demo_offer": {"merchant": "ZEPTO", "issuer": "IDFC FIRST Bank", "start": "2027-01-01", "end": "2027-01-07", "label": "IDFC offer at Zepto, ₹150 off ₹999+ (demo)"},
     }
     blob = json.dumps(data, ensure_ascii=False, default=str).replace("</", "<\\/")
-    html = TEMPLATE.read_text(encoding="utf-8").replace("/*PORTFOLIO*/", (ROOT / "scripts" / "portfolio_views.js").read_text(encoding="utf-8")).replace("/*DATA*/", blob).replace("/*ENGINE*/", ENGINE_JS.read_text(encoding="utf-8"))
+    html = TEMPLATE.read_text(encoding="utf-8").replace("/*PORTFOLIO*/", (ROOT / "scripts" / "portfolio_views.js").read_text(encoding="utf-8") + "\n" + (ROOT / "scripts" / "user_views.js").read_text(encoding="utf-8")).replace("/*DATA*/", blob).replace("/*ENGINE*/", ENGINE_JS.read_text(encoding="utf-8"))
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(html, encoding="utf-8")
     print(f"Wrote {OUT} ({OUT.stat().st_size // 1024} KB). Open it in your browser.")

@@ -89,3 +89,11 @@ Date: 2026-11-23. AK asked for a portfolio-first Command Center using the metric
 - **Visa and Mastercard.** Not shown. The views cover RuPay credit only, until a source for network comparison exists.
 
 What stays regardless: numbers shown in a live version come from SQL or tested engines (the bridge arithmetic here is in the page and needs a parity test before it ships), and synthetic data never feeds real findings.
+
+### D-021: User Intelligence views (Proposed, AK)
+Date: 2026-12-05. Three views were added on a synthetic user-level panel, generated in the browser from a fixed seed so the page stays small. Each view computes with the same logic a live version would run in SQL.
+- **Where Users Came From:** each month's active users are placed in one origin box: new (first transaction ever, split by cards held on the network before), continuing from M-1, or back after a gap (last active M-2 … M-D, where D is chosen by the user). The view also shows a stacked history, the growth quick ratio, a new-user retention triangle (M+1 … M+12), and a clickable cohort profile.
+- **User Segments:** readable rule-based segments (Champion, Loyal, Occasional, New, Slipping, Dormant 3–5/6–8/9–11/12M+, Never transacted) with a month-on-month transition matrix. It also has k-means clusters (k = 3–8) on nine standardised behaviour features, re-fitted monthly, named automatically and checked for stability against the previous month.
+- **Dormancy & Reactivation:** dormant base by months since last transaction, an activity-transition calculator around a fixed month, and a reactivation opportunity calculator. Only reactivation above the observed natural rate counts.
+Synthetic patterns planted: new-to-credit users retain worse; IDFC FIRST's Oct–Nov 2025 new cohorts are offer-chasers who fade; "faders" shift spend to UPI from savings before going silent.
+Internal user-level data and definitions override all of this (see D-016, D-020).
