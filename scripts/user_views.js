@@ -199,3 +199,10 @@ POST.udorm=()=>UPD.dop();UPD.dc=()=>render();
 Object.assign(META,{uorigin:['Where Users Came From','Decision 1 · Where','Each month’s active users by origin, acquisition quality, and retention of every cohort'],
   useg:['User Segments & Clusters','Decision 1 · Where','Rule-based segments, monthly transitions, and learned behaviour clusters'],
   udorm:['Dormancy & Reactivation','Decision 1 · Where','Dormant base by length, a transition calculator, and the value of reactivating']});
+
+// ------------------------------------------------------------------ one tab, three views
+const UTABS=[['uorigin','Where users came from'],['useg','User segments'],['udorm','Dormancy & reactivation']];
+S.utab=S.utab||'uorigin';
+R.uintel=()=>`<div class="card" style="padding:8px 12px"><div class="row"><div class="seg">${UTABS.map(([k,l])=>`<button class="${S.utab===k?'on':''}" onclick="S.utab='${k}';S.ucoh=null;render()">${l}</button>`).join('')}</div><span class="sp"></span><span class="mut" style="font-size:11px">${META[S.utab][2]}</span></div></div>`+R[S.utab]();
+POST.uintel=()=>{if(POST[S.utab])POST[S.utab]()};
+META.uintel=['User Intelligence','Decision 1 · Where','Where active users came from, how they segment, and who has gone dormant'];
