@@ -38,7 +38,7 @@ main{padding:18px 20px 40px;max-width:1640px;width:100%;margin:0 auto;display:fl
 .ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;flex-wrap:wrap}.ch h2{font-size:14px;margin:0;font-weight:650}.ch p{margin:2px 0 0;font-size:11.5px;color:var(--muted);max-width:760px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{flex:1}
 .g{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
-.c12{grid-template-columns:repeat(12,minmax(0,1fr))}.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}
+.c12{grid-template-columns:repeat(12,minmax(0,1fr))}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}
 @media(max-width:1200px){.g4,.g5,.g6{grid-template-columns:repeat(2,minmax(0,1fr))}.c12>*{grid-column:span 12!important}.g3{grid-template-columns:1fr}}
 @media(max-width:780px){.g2{grid-template-columns:1fr}#sb{display:none}}
 .pill{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid var(--border);background:var(--surface);color:var(--muted)}
@@ -171,7 +171,7 @@ const IC={grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y=
  eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',sliders:'<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
  check:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'};
 const VIEWS=[
- ['1','Where are we winning or losing',[['command','Command Center','grid'],['explore','Portfolio Explorer','search'],['declines','Declines & Friction','alert'],['newusers','New Users & Activation','plus'],['economics','Card Economics','coin'],['customers','Customer Health','users'],['pulse','Weekly Pulse','bar',()=>D.findings.length,'p-acc']]],
+ ['1','Where are we winning or losing',[['command','Command Center','grid'],['explore','Portfolio Explorer','search'],['declines','Declines & Friction','alert'],['newusers','New Users & Activation','plus'],['economics','Card Economics','coin'],['customers','Customer Health','users'],['uorigin','Where Users Came From','route'],['useg','User Segments','radar'],['udorm','Dormancy & Reactivation','moon'],['pulse','Weekly Pulse','bar',()=>D.findings.length,'p-acc']]],
  ['2','Why did it move',[['investigate','Insight Investigator','search',()=>D.findings.filter(f=>!f.best).length+' open','p-red'],['watch','Proposition Watch','eye',()=>D.conflicts.length,'p-amber']]],
  ['3','What happens to the deal',[['deal','Deal Studio','sliders']]],
  ['4','What should we propose',[['cardlab','Card Lab','card'],['offerlab','Offer Lab','tag']]],
